@@ -1,6 +1,7 @@
 import { Link, NavLink } from "react-router-dom";
 import { Search, ShoppingBag, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/context/AuthContext";
 
 const nav = [
   { to: "/shop", label: "Shop" },
@@ -11,6 +12,8 @@ const nav = [
 ];
 
 export const Header = () => {
+  const { user } = useAuth();
+  const accountHref = !user ? "/login" : user.role === "admin" ? "/admin/dashboard" : "/client/home";
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="container-page flex h-16 items-center justify-between gap-6">
@@ -38,8 +41,8 @@ export const Header = () => {
           <Button variant="ghost" size="icon" aria-label="Search" asChild>
             <Link to="/shop"><Search /></Link>
           </Button>
-          <Button variant="ghost" size="icon" aria-label="Account">
-            <User />
+          <Button variant="ghost" size="icon" aria-label="Account" asChild>
+            <Link to={accountHref}><User /></Link>
           </Button>
           <Button variant="ghost" size="icon" aria-label="Cart">
             <ShoppingBag />
