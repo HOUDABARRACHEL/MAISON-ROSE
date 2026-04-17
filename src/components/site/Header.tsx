@@ -1,0 +1,51 @@
+import { Link, NavLink } from "react-router-dom";
+import { Search, ShoppingBag, User } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+const nav = [
+  { to: "/shop", label: "Shop" },
+  { to: "/shop?category=apparel", label: "Apparel" },
+  { to: "/shop?category=accessories", label: "Accessories" },
+  { to: "/shop?category=home", label: "Home" },
+  { to: "/shop?category=beauty", label: "Beauty" },
+];
+
+export const Header = () => {
+  return (
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
+      <div className="container-page flex h-16 items-center justify-between gap-6">
+        <Link to="/" className="font-display text-xl tracking-tight">
+          Maison<span className="text-accent-foreground/70"> Rosé</span>
+        </Link>
+
+        <nav className="hidden items-center gap-7 md:flex">
+          {nav.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                `text-xs uppercase tracking-[0.18em] transition-colors hover:text-foreground ${
+                  isActive ? "text-foreground" : "text-muted-foreground"
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-1">
+          <Button variant="ghost" size="icon" aria-label="Search" asChild>
+            <Link to="/shop"><Search /></Link>
+          </Button>
+          <Button variant="ghost" size="icon" aria-label="Account">
+            <User />
+          </Button>
+          <Button variant="ghost" size="icon" aria-label="Cart">
+            <ShoppingBag />
+          </Button>
+        </div>
+      </div>
+    </header>
+  );
+};
