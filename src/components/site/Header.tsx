@@ -1,7 +1,9 @@
 import { Link, NavLink } from "react-router-dom";
-import { Search, ShoppingBag, User } from "lucide-react";
+import { LogOut, Search, ShoppingBag, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/context/AuthContext";
+import { useCart } from "@/context/CartContext";
 
 const nav = [
   { to: "/shop", label: "Shop" },
@@ -12,8 +14,10 @@ const nav = [
 ];
 
 export const Header = () => {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
+  const { count } = useCart();
   const accountHref = !user ? "/login" : user.role === "admin" ? "/admin/dashboard" : "/client/home";
+
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="container-page flex h-16 items-center justify-between gap-6">
@@ -44,9 +48,22 @@ export const Header = () => {
           <Button variant="ghost" size="icon" aria-label="Account" asChild>
             <Link to={accountHref}><User /></Link>
           </Button>
-          <Button variant="ghost" size="icon" aria-label="Cart">
+          <Button variant="ghost" size="icon" aria-label="Cart" className="relative">
             <ShoppingBag />
+            {count > 0 && (
+              <Badge
+                variant="default"
+                className="absolute -right-1 -top-1 h-5 min-w-5 justify-center rounded-full px-1 text-[10px]"
+              >
+                {count}
+              </Badge>
+            )}
           </Button>
+          {user && (
+            <Button variant="ghost" size="icon" aria-label="Sign out" onClick={() => logout()}>
+              <LogOut />
+            </Button>
+          )}
         </div>
       </div>
     </header>

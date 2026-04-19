@@ -5,11 +5,12 @@ import { Footer } from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
 import { useProduct } from "@/hooks/useProducts";
 import { formatPrice } from "@/lib/types";
-import { toast } from "sonner";
+import { useCart } from "@/context/CartContext";
 
 const ProductDetail = () => {
   const { slug = "" } = useParams();
   const { data: product, isLoading } = useProduct(slug);
+  const { addItem } = useCart();
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -59,7 +60,14 @@ const ProductDetail = () => {
                 variant="hero"
                 size="xl"
                 disabled={product.stock <= 0}
-                onClick={() => toast.success("Added to bag", { description: product.name })}
+                onClick={() =>
+                  addItem({
+                    id: product.id,
+                    name: product.name,
+                    price: Number(product.price),
+                    imageUrl: product.image_url,
+                  })
+                }
               >
                 <ShoppingBag /> {product.stock > 0 ? "Add to bag" : "Sold out"}
               </Button>

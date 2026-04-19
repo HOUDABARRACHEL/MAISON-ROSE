@@ -123,13 +123,25 @@ const Login = () => {
                 </div>
               )}
 
+              <div className="flex items-center justify-between text-sm">
+                <Link
+                  to="/forgot-password"
+                  className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                >
+                  Forgot password?
+                </Link>
+              </div>
+
               <Button type="submit" className="w-full" disabled={submitting}>
                 {submitting ? "Signing in…" : "Sign in"}
               </Button>
             </form>
 
-            <p className="mt-6 text-center text-xs text-muted-foreground">
-              Accounts are created by an administrator. Contact support if you need access.
+            <p className="mt-6 text-center text-sm text-muted-foreground">
+              Don't have an account?{" "}
+              <Link to="/register" className="font-medium text-foreground underline-offset-4 hover:underline">
+                Create one
+              </Link>
             </p>
           </div>
         </div>
